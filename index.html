@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>HIMASTI — Himpunan Mahasiswa Sistem & Teknologi Informasi</title>
+    <link rel="icon" href="assets/img/himastilogo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <link rel="stylesheet" href="assets/css/bottom-nav.css" />
+    <link rel="stylesheet" href="assets/css/popupwa.css" />
+  </head>
+
+  <body data-theme="light">
+    <!-- Top Scroll Progress Bar -->
+    <div id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- =========================
+         DESKTOP / TOP NAVBAR
+    ========================= -->
+    <nav class="navbar navbar-expand-lg nav-glass sticky-top shadow-sm">
+      <div class="container py-1">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fw-bold"
+          href="#home"
+        >
+          <img
+            src="assets/img/himastilogo.png"
+            class="brand-badge"
+            alt="Logo HIMASTI"
+          />
+          <div class="d-flex flex-column lh-1">
+            <span class="text-gradient fs-5 fw-bold">HIMASTI</span>
+            <small class="text-muted" style="font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em;">
+              SISTEM &amp; TEKNOLOGI INFORMASI
+            </small>
+          </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <a href="login.html" class="btn-nav-db py-2 px-3" style="font-size: 0.78rem;">
+            <i class="fas fa-right-to-bracket"></i>
+            <span>Login</span>
+          </a>
+          <button
+            class="theme-toggle"
+            id="themeToggleMobile"
+            aria-label="Toggle theme"
+            type="button"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button
+            class="navbar-toggler d-bottom-nav-hide border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto gap-lg-1 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">
+                <i class="fas fa-house fa-sm"></i> Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">
+                <i class="fas fa-circle-info fa-sm"></i> Tentang
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#divisi">
+                <i class="fas fa-layer-group fa-sm"></i> Divisi
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kegiatan">
+                <i class="fas fa-calendar-days fa-sm"></i> Kegiatan
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="strukturDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="fas fa-sitemap fa-sm"></i> Organisasi
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="strukturDropdown">
+                <li>
+                  <a class="dropdown-item" href="struktur.html">
+                    <i class="fas fa-sitemap text-primary"></i>
+                    Struktur Organisasi
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="members.html">
+                    <i class="fas fa-database text-primary"></i>
+                    Database Anggota
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="alumni.html">
+                    <i class="fas fa-user-graduate text-primary"></i>
+                    Database Alumni
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="beritaDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="fas fa-newspaper fa-sm"></i> Informasi
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="beritaDropdown">
+                <li>
+                  <a class="dropdown-item" href="#publikasi" data-open-cat="berita">
+                    <i class="fas fa-bullhorn text-primary"></i> Berita
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#publikasi" data-open-cat="artikel">
+                    <i class="fas fa-pen-nib text-primary"></i> Artikel
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#publikasi" data-open-cat="opini">
+                    <i class="fas fa-comments text-primary"></i> Opini
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#publikasi" data-open-cat="prestasi">
+                    <i class="fas fa-trophy text-primary"></i> Prestasi
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">
+                <i class="fas fa-envelope fa-sm"></i> Kontak
+              </a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-none d-lg-flex align-items-center gap-2">
+            <a href="login.html" class="btn-nav-db">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Login</span>
+            </a>
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle theme"
+              type="button"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" aria-label="Kembali ke atas" type="button">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+    <header class="container my-4 my-md-5" id="home">
+      <div class="hero-strip p-4 p-md-5" data-aos="fade-up">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+
+        <div class="row align-items-center g-4 position-relative" style="z-index: 1">
+          <div class="col-lg-7">
+            <div class="hero-eyebrow mb-3">
+              <span class="live-dot"></span>
+              <span>Himpunan Mahasiswa Sistem &amp; Teknologi Informasi</span>
+            </div>
+
+            <h1 class="fw-extrabold display-5 mb-3 lh-sm" style="font-weight: 800; letter-spacing: -0.025em;">
+              Membangun <span class="text-gradient">Kultur Digital</span>,
+              <br class="d-none d-md-block" />
+              Prestasi, dan Kolaborasi.
+            </h1>
+
+            <p class="mb-4 fs-6 fs-md-5 text-muted" style="max-width: 600px; line-height: 1.7;">
+              Wadah resmi mahasiswa Program Studi Sistem &amp; Teknologi Informasi
+              Institut Teknologi dan Sains Mandala untuk berkembang, berinovasi,
+              dan memberikan dampak nyata melalui kegiatan akademik, riset,
+              komunitas, serta pengabdian.
+              <br />
+              <b class="text-primary">"Berkarya, Berinovasi, Berdampak!"</b>
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="#kegiatan" class="btn btn-hero-primary">
+                <i class="fas fa-calendar-days me-2"></i>Lihat Kegiatan
+              </a>
+              <a href="members.html" class="btn btn-hero-outline">
+                <i class="fas fa-database me-2"></i>Database Anggota
+              </a>
+              <a href="struktur.html" class="btn btn-hero-outline">
+                <i class="fas fa-sitemap me-2"></i>Struktur
+              </a>
+            </div>
+
+            <div class="row g-3 mt-1">
+              <div class="col-md-4" data-aos="zoom-in" data-aos-delay="60">
+                <div class="card card-soft p-3 h-100 feature-card">
+                  <div class="fw-bold d-flex align-items-center mb-2">
+                    <span class="feature-card-icon">
+                      <i class="fas fa-tasks fa-sm"></i>
+                    </span>
+                    Program Kerja
+                  </div>
+                  <div class="text-muted small">
+                    Agenda rutin, event besar, dan kolaborasi lintas organisasi.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4" data-aos="zoom-in" data-aos-delay="120">
+                <div class="card card-soft p-3 h-100 feature-card">
+                  <div class="fw-bold d-flex align-items-center mb-2">
+                    <span class="feature-card-icon">
+                      <i class="fas fa-chart-line fa-sm"></i>
+                    </span>
+                    Pengembangan
+                  </div>
+                  <div class="text-muted small">
+                    Pelatihan web, desain, data, public speaking, dan kepemimpinan.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4" data-aos="zoom-in" data-aos-delay="180">
+                <div class="card card-soft p-3 h-100 feature-card">
+                  <div class="fw-bold d-flex align-items-center mb-2">
+                    <span class="feature-card-icon">
+                      <i class="fas fa-bullhorn fa-sm"></i>
+                    </span>
+                    Media &amp; Humas
+                  </div>
+                  <div class="text-muted small">
+                    Dokumentasi, publikasi, branding, dan informasi kampus.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maskot -->
+          <div
+            class="col-lg-5 hero-mascot-wrap"
+            data-aos="zoom-in"
+            data-aos-delay="160"
+          >
+            <div class="hero-mascot-ring text-center">
+              <img
+                src="assets/img/maskod.png"
+                alt="Maskot HIMASTI"
+                class="animated-maskot"
+              />
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+              <span class="hero-float-chip">
+                <i class="fas fa-bolt text-warning"></i> Kreatif &amp; Inovatif
+              </span>
+              <span class="hero-float-chip">
+                <i class="fas fa-users text-primary"></i> Solid &amp; Kolaboratif
+              </span>
+            </div>
+            <p class="text-muted text-center small mt-3 mb-0 px-3" style="max-width: 380px;">
+              Maskot HIMASTI melambangkan semangat, kreativitas, dan kebersamaan
+              mahasiswa dalam setiap kegiatan organisasi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================
+         HIGHLIGHTS STRIP
+    ========================= -->
+    <section class="container my-4">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3" data-aos="fade-up">
+          <div class="stat-card h-100">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="stat-value">2022</div>
+              <div class="stat-label">Tahun Berdiri</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="60">
+          <div class="stat-card h-100">
+            <div class="stat-icon">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <div>
+              <div class="stat-value">3 Divisi</div>
+              <div class="stat-label">SDM, INFOKOM, LITBANG</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="120">
+          <div class="stat-card h-100">
+            <div class="stat-icon">
+              <i class="fas fa-newspaper"></i>
+            </div>
+            <div>
+              <div class="stat-value">4 Kanal</div>
+              <div class="stat-label">Berita &amp; Publikasi</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="180">
+          <div class="stat-card h-100">
+            <div class="stat-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <div>
+              <div class="stat-value">Terpadu</div>
+              <div class="stat-label">
+                <a href="members.html" class="text-decoration-none text-primary">
+                  Database Anggota &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================= -->
+    <section id="about" class="container my-5 pt-2">
+      <div class="mb-4" data-aos="fade-up">
+        <span class="section-eyebrow">
+          <i class="fas fa-university"></i> Profil Resmi
+        </span>
+        <h2 class="section-title">Tentang HIMASTI</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="card card-soft p-4 h-100">
+            <h3 class="fw-bold mb-3 d-flex align-items-center gap-2 fs-4">
+              <span class="feature-card-icon">
+                <i class="fas fa-building-columns"></i>
+              </span>
+              Profil Organisasi
+            </h3>
+            <p class="text-muted" style="text-align: justify; line-height: 1.75;">
+              Himpunan Mahasiswa Sistem dan Teknologi Informasi (HIMASTI)
+              didirikan pada tanggal <b>12 Oktober 2022</b> sebagai wadah organisasi
+              mahasiswa yang bertujuan untuk meningkatkan kualitas akademik,
+              pengembangan keilmuan, serta mempererat solidaritas antar
+              mahasiswa Program Studi Sistem dan Teknologi Informasi (STI).
+              <br /><br />
+              Sebagai organisasi yang berdiri dengan visi jangka panjang, HIMA
+              Prodi STI berkomitmen untuk terus memberikan kontribusi positif
+              dalam pengembangan kompetensi mahasiswa dan mendukung
+              kegiatan-kegiatan yang bermanfaat baik secara akademik maupun
+              sosial.
+            </p>
+            <div class="mt-3 p-3 rounded-4" style="background: var(--grad-soft);">
+              <h5 class="fw-bold d-flex align-items-center gap-2 mb-2">
+                <i class="fas fa-eye text-primary"></i> Visi
+              </h5>
+              <p class="text-muted mb-0" style="text-align: justify;">
+                Mewujudkan HIMASTI yang unggul, solid, dan profesional dalam
+                berkarya serta berkontribusi nyata bagi kemajuan kampus.
+              </p>
+            </div>
+            <div class="mt-3">
+              <h5 class="fw-bold d-flex align-items-center gap-2 mb-2">
+                <i class="fas fa-bullseye text-primary"></i> Misi
+              </h5>
+              <ul class="text-muted mb-0 ps-3" style="line-height: 1.8;">
+                <li>Meningkatkan kualitas dan kompetensi anggota.</li>
+                <li>Menumbuhkan solidaritas dan jiwa kekeluargaan.</li>
+                <li>Membangun profesionalitas tata kelola organisasi.</li>
+                <li>Berperan aktif dalam dinamika akademik dan kampus.</li>
+                <li>Menciptakan citra positif dan berdampak bagi HIMASTI.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="card card-soft overflow-hidden h-100 d-flex flex-column">
+            <div class="position-relative">
+              <div style="width: 100%; aspect-ratio: 16/9; background: #0f172a;">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/zRrj-34UFas"
+                  title="Profil Fakultas"
+                  frameborder="0"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  style="width: 100%; height: 100%; min-height: 240px;"
+                ></iframe>
+              </div>
+              <div class="position-absolute top-0 start-0 m-3">
+                <span class="badge bg-primary shadow px-3 py-2 rounded-pill">
+                  <i class="fas fa-play-circle me-1"></i> Profil Fakultas
+                </span>
+              </div>
+              <div class="position-absolute bottom-0 end-0 m-3">
+                <a
+                  href="https://www.youtube.com/channel/UCMZ8ZuleQ4FjHVtzClYaRGg"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-light btn-sm rounded-pill shadow-sm fw-semibold"
+                >
+                  <i class="fab fa-youtube text-danger me-1"></i> YouTube HIMA
+                </a>
+              </div>
+            </div>
+
+            <div class="p-4 flex-fill d-flex flex-column justify-content-between">
+              <div class="text-muted small mb-3">
+                <i class="fas fa-info-circle me-1 text-primary"></i>
+                Video profil Fakultas Sains, Teknologi, dan Industri — ITS Mandala.
+              </div>
+
+              <div>
+                <h4 class="fw-bold mb-3 d-flex align-items-center justify-content-center gap-2">
+                  <i class="fas fa-star text-primary"></i> Nilai Utama
+                </h4>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <div class="p-3 nilai-card h-100 text-center">
+                      <div class="divisi-icon mx-auto mb-2" style="width: 50px; height: 50px; font-size: 20px;">
+                        <i class="fas fa-shield-halved"></i>
+                      </div>
+                      <div class="fw-bold">Integritas</div>
+                      <div class="text-muted small">
+                        Jujur, bertanggung jawab, dan transparan.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 nilai-card h-100 text-center">
+                      <div class="divisi-icon mx-auto mb-2" style="width: 50px; height: 50px; font-size: 20px;">
+                        <i class="fas fa-handshake"></i>
+                      </div>
+                      <div class="fw-bold">Kolaborasi</div>
+                      <div class="text-muted small">
+                        Kerja tim solid dan saling menguatkan.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 nilai-card h-100 text-center">
+                      <div class="divisi-icon mx-auto mb-2" style="width: 50px; height: 50px; font-size: 20px;">
+                        <i class="fas fa-lightbulb"></i>
+                      </div>
+                      <div class="fw-bold">Inovasi</div>
+                      <div class="text-muted small">
+                        Solusi kreatif bagi kebutuhan mahasiswa.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 nilai-card h-100 text-center">
+                      <div class="divisi-icon mx-auto mb-2" style="width: 50px; height: 50px; font-size: 20px;">
+                        <i class="fas fa-chart-simple"></i>
+                      </div>
+                      <div class="fw-bold">Impact</div>
+                      <div class="text-muted small">
+                        Program nyata yang terasa manfaatnya.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         DIVISI SECTION
+    ========================= -->
+    <section id="divisi" class="container my-5 pt-2">
+      <div class="mb-4" data-aos="fade-up">
+        <span class="section-eyebrow">
+          <i class="fas fa-layer-group"></i> Departemen
+        </span>
+        <h2 class="section-title">Struktur Divisi</h2>
+        <p class="text-muted mb-0">
+          Tim kerja yang solid untuk menjalankan visi dan misi HIMASTI secara profesional.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="card card-soft divisi-card p-4 h-100 text-center">
+            <div class="divisi-icon mx-auto">
+              <i class="fas fa-users-gear"></i>
+            </div>
+            <h4 class="fw-bold mb-1">SDM</h4>
+            <div class="text-primary fw-semibold small mb-3">
+              Sumber Daya Manusia
+            </div>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Bertanggung jawab atas pengembangan anggota, kaderisasi, rekrutmen,
+              serta peningkatan skill organisasi melalui pelatihan dan pembinaan internal.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="80">
+          <div class="card card-soft divisi-card p-4 h-100 text-center">
+            <div class="divisi-icon mx-auto">
+              <i class="fas fa-tower-broadcast"></i>
+            </div>
+            <h4 class="fw-bold mb-1">INFOKOM</h4>
+            <div class="text-primary fw-semibold small mb-3">
+              Informasi &amp; Komunikasi
+            </div>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Berfokus pada desain, pembuatan konten, publikasi, dokumentasi,
+              serta pengelolaan media sosial dan komunikasi eksternal himpunan.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="160">
+          <div class="card card-soft divisi-card p-4 h-100 text-center">
+            <div class="divisi-icon mx-auto">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h4 class="fw-bold mb-1">LITBANG</h4>
+            <div class="text-primary fw-semibold small mb-3">
+              Penelitian &amp; Pengembangan
+            </div>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Menyelenggarakan pelatihan teknologi seperti web development,
+              data science, UI/UX, serta riset terapan untuk inovasi kampus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         KEGIATAN SECTION
+    ========================= -->
+    <section id="kegiatan" class="container my-5 pt-2">
+      <div class="mb-4" data-aos="fade-up">
+        <span class="section-eyebrow">
+          <i class="fas fa-calendar-days"></i> Agenda Unggulan
+        </span>
+        <h2 class="section-title">Kegiatan &amp; Agenda</h2>
+        <p class="text-muted mb-0">
+          Berbagai kegiatan yang telah dan akan dilaksanakan oleh HIMASTI.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="card card-soft p-4 h-100">
+            <div class="kegiatan-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Web Programming Training</h5>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Pelatihan rutin untuk meningkatkan skill web development dan
+              membangun portofolio digital mahasiswa.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="80">
+          <div class="card card-soft p-4 h-100">
+            <div class="kegiatan-icon">
+              <i class="fas fa-chalkboard-user"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Seminar &amp; Webinar</h5>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Topik terkini seputar AI, cloud computing, keamanan data, dan
+              tren industri teknologi digital.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="160">
+          <div class="card card-soft p-4 h-100">
+            <div class="kegiatan-icon">
+              <i class="fas fa-hands-holding-circle"></i>
+            </div>
+            <h5 class="fw-bold mb-2">Pengabdian Masyarakat</h5>
+            <p class="text-muted mb-0 small" style="line-height: 1.7;">
+              Edukasi literasi digital untuk sekolah dan komunitas sekitar
+              lingkungan kampus.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WP POSTS -->
+      <div class="mt-5 pt-2" id="publikasi">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <div data-aos="fade-up">
+            <span class="section-eyebrow">
+              <i class="fas fa-newspaper"></i> Portal Informasi
+            </span>
+            <h3 class="fw-bold mb-0">Publikasi &amp; Berita HIMA</h3>
+          </div>
+          <div class="d-flex flex-wrap gap-2 wp-tabs" data-aos="fade-up" data-aos-delay="100">
+            <button class="wp-tab active" data-cat="berita" type="button">
+              <i class="fas fa-newspaper me-1"></i>Berita
+            </button>
+            <button class="wp-tab" data-cat="artikel" type="button">
+              <i class="fas fa-pen-nib me-1"></i>Artikel
+            </button>
+            <button class="wp-tab" data-cat="opini" type="button">
+              <i class="fas fa-comments me-1"></i>Opini
+            </button>
+            <button class="wp-tab" data-cat="prestasi" type="button">
+              <i class="fas fa-trophy me-1"></i>Prestasi
+            </button>
+          </div>
+        </div>
+        <div id="wpStatus" class="text-muted small mb-3"></div>
+        <div class="row g-3" id="wpGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================
+         DATABASE ANGGOTA CTA BANNER
+    ========================= -->
+    <section class="container my-5">
+      <div class="db-banner p-4 p-md-5" data-aos="fade-up">
+        <div class="row align-items-center g-4 position-relative" style="z-index: 1;">
+          <div class="col-lg-8">
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold mb-3">
+              <i class="fas fa-database me-1"></i> Sistem Informasi Organisasi
+            </span>
+            <h3 class="fw-bold mb-2">Kelola &amp; Akses Database Anggota HIMASTI</h3>
+            <p class="mb-0 text-white-50" style="max-width: 600px;">
+              Pusat pendataan resmi anggota, angkatan, divisi, jabatan, status keaktifan,
+              alumni, agenda organisasi, hingga cetak Kartu Tanda Anggota (KTA) digital.
+            </p>
+          </div>
+          <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="members.html" class="btn btn-light text-primary fw-bold px-4 py-2 rounded-3 shadow">
+              <i class="fas fa-database me-2"></i>Database Anggota
+            </a>
+            <a href="login.html" class="btn btn-outline-light fw-bold px-4 py-2 rounded-3">
+              <i class="fas fa-right-to-bracket me-2"></i>Panel Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         FOOTER SECTION
+    ========================= -->
+    <footer id="kontak" class="footer py-5 border-0">
+      <div class="container position-relative" style="z-index: 1;">
+        <div class="row g-4 align-items-start">
+          <div class="col-md-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img
+                src="assets/img/himastilogo.png"
+                class="brand-badge bg-white p-1"
+                alt="Logo HIMASTI"
+                style="width: 48px; height: 48px; border-radius: 14px;"
+              />
+              <div>
+                <div class="fw-bold fs-4 text-white lh-1">HIMASTI</div>
+                <small style="color: #93c5fd;">ITS Mandala Jember</small>
+              </div>
+            </div>
+            <p class="mb-3" style="color: #cbd5e1; max-width: 380px;">
+              Himpunan Mahasiswa Sistem &amp; Teknologi Informasi<br />
+              Fakultas Sains, Teknologi, dan Industri<br />
+              Institut Teknologi dan Sains Mandala
+            </p>
+            <ul class="list-unstyled mb-0" style="color: #cbd5e1; font-size: 0.92rem;">
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2 text-info"></i>
+                <a href="mailto:hmjsti.mandala@gmail.com">hmjsti.mandala@gmail.com</a>
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2 text-info"></i>
+                <a href="tel:085236398673">085236398673</a>
+              </li>
+              <li class="d-flex align-items-start gap-2">
+                <i class="fas fa-location-dot mt-1 text-info"></i>
+                <span>
+                  Jl. Sumatra No.118-120, Tegal Boto Lor, Sumbersari,
+                  Kabupaten Jember, Jawa Timur 68121
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="fw-bold mb-3 text-white">Navigasi Cepat</div>
+            <ul class="list-unstyled d-flex flex-column gap-2 small">
+              <li><a href="#about"><i class="fas fa-angle-right me-1"></i> Tentang Kami</a></li>
+              <li><a href="#divisi"><i class="fas fa-angle-right me-1"></i> Divisi</a></li>
+              <li><a href="#kegiatan"><i class="fas fa-angle-right me-1"></i> Kegiatan</a></li>
+              <li><a href="struktur.html"><i class="fas fa-angle-right me-1"></i> Struktur Organisasi</a></li>
+              <li><a href="members.html"><i class="fas fa-angle-right me-1"></i> Database Anggota</a></li>
+              <li><a href="alumni.html"><i class="fas fa-angle-right me-1"></i> Database Alumni</a></li>
+              <li><a href="cms.html"><i class="fas fa-angle-right me-1"></i> Admin CMS</a></li>
+              <li><a href="login.html"><i class="fas fa-angle-right me-1"></i> Login Panel</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="fw-bold mb-3 text-white">Tetap Terhubung</div>
+            <p class="small mb-3" style="color: #cbd5e1;">
+              Ikuti kanal resmi HIMASTI untuk informasi terbaru kegiatan dan program kerja.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                href="https://www.instagram.com/himasti_itsm/"
+                class="social-link"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                style="background: linear-gradient(135deg, #f58529 0%, #dd2a7b 60%, #8134af 100%);"
+              >
+                <i class="fab fa-instagram fs-5"></i>
+              </a>
+              <a
+                href="https://www.tiktok.com/@himasti.itsm?is_from_webapp=1&sender_device=pc"
+                class="social-link"
+                target="_blank"
+                rel="noopener"
+                aria-label="TikTok"
+                style="background: #0f172a; border: 1px solid rgba(255,255,255,0.2);"
+              >
+                <i class="fab fa-tiktok fs-5"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/channel/UCMZ8ZuleQ4FjHVtzClYaRGg"
+                class="social-link"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTube"
+                style="background: #dc2626;"
+              >
+                <i class="fab fa-youtube fs-5"></i>
+              </a>
+              <a
+                href="https://github.com/himastimandala-commits"
+                class="social-link"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+                style="background: #1e293b; border: 1px solid rgba(255,255,255,0.2);"
+              >
+                <i class="fab fa-github fs-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4" style="border-color: rgba(148, 163, 184, 0.25);" />
+        <div class="text-center small" style="color: #cbd5e1;">
+          &copy; <span id="year"></span> <b>HIMASTI</b> &mdash; Sistem &amp; Teknologi Informasi ITS Mandala
+        </div>
+      </div>
+    </footer>
+
+    <!-- =========================
+         MOBILE & TABLET BOTTOM NAV
+    ========================= -->
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
+      <a class="bottom-nav-item active" href="#home">
+        <span class="bn-icon-wrap"><i class="fas fa-house"></i></span>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav-item" href="struktur.html">
+        <span class="bn-icon-wrap"><i class="fas fa-sitemap"></i></span>
+        <span>Struktur</span>
+      </a>
+      <a class="bottom-nav-item bn-highlight" href="members.html" aria-label="Database Anggota">
+        <span class="bn-icon-wrap"><i class="fas fa-database"></i></span>
+        <span>Anggota</span>
+      </a>
+      <a class="bottom-nav-item" href="#kegiatan">
+        <span class="bn-icon-wrap"><i class="fas fa-calendar-days"></i></span>
+        <span>Kegiatan</span>
+      </a>
+      <button
+        type="button"
+        class="bottom-nav-item"
+        id="mobileMoreBtn"
+        aria-expanded="false"
+        aria-controls="mobileMenuSheet"
+      >
+        <span class="bn-icon-wrap"><i class="fas fa-grip"></i></span>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+
+    <!-- Slide-up Quick Menu Sheet -->
+    <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+    <div class="mobile-menu-sheet" id="mobileMenuSheet" role="dialog" aria-label="Menu Cepat HIMASTI">
+      <div class="sheet-handle"></div>
+      <div class="fw-bold mb-3 px-1 d-flex align-items-center gap-2">
+        <i class="fas fa-compass text-primary"></i> Menu Cepat HIMASTI
+      </div>
+      <div class="sheet-grid">
+        <a class="sheet-item" href="#about">
+          <i class="fas fa-circle-info"></i>
+          <span>Tentang</span>
+        </a>
+        <a class="sheet-item" href="#divisi">
+          <i class="fas fa-layer-group"></i>
+          <span>Divisi</span>
+        </a>
+        <a class="sheet-item" href="members.html">
+          <i class="fas fa-database"></i>
+          <span>Database Anggota</span>
+        </a>
+        <a class="sheet-item" href="alumni.html">
+          <i class="fas fa-user-graduate"></i>
+          <span>Alumni</span>
+        </a>
+        <a class="sheet-item" href="#kontak">
+          <i class="fas fa-envelope"></i>
+          <span>Kontak</span>
+        </a>
+        <a class="sheet-item" href="#publikasi" data-open-cat="berita">
+          <i class="fas fa-newspaper"></i>
+          <span>Berita</span>
+        </a>
+        <a class="sheet-item" href="#publikasi" data-open-cat="prestasi">
+          <i class="fas fa-trophy"></i>
+          <span>Prestasi</span>
+        </a>
+        <a class="sheet-item" href="login.html">
+          <i class="fas fa-right-to-bracket"></i>
+          <span>Panel Admin</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- WhatsApp Chat Popup -->
+    <button id="waPopupBtn" aria-label="Chat WhatsApp" type="button">
+      <i class="fab fa-whatsapp"></i>
+    </button>
+    <div id="waPopupBox">
+      <div class="wa-header">
+        <i class="fab fa-whatsapp"></i>
+        Chat HIMASTI
+        <button class="wa-close" aria-label="Tutup" type="button">&times;</button>
+      </div>
+      <div class="wa-desc">
+        Butuh info atau ingin bertanya? Klik tombol di bawah untuk chat WhatsApp admin HIMASTI.
+      </div>
+      <div class="wa-action d-flex flex-column gap-2">
+        <a
+          href="https://wa.me/6285227821434?text=Halo%20HIMA%20STI%2C%20saya%20ingin%20bertanya..."
+          target="_blank"
+          rel="noopener"
+          class="wa-chat-btn d-flex align-items-center justify-content-center gap-2 text-decoration-none"
+        >
+          <i class="fab fa-whatsapp"></i>
+          <span>Chat Admin HIMASTI</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Back to Top
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        backToTop.classList.toggle("show", window.scrollY > 300);
+      });
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // WhatsApp Popup
+      const waBtn = document.getElementById("waPopupBtn");
+      const waBox = document.getElementById("waPopupBox");
+      const waClose = waBox.querySelector(".wa-close");
+      waBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        waBox.style.display = waBox.style.display === "flex" ? "none" : "flex";
+      });
+      waClose.addEventListener("click", (e) => {
+        e.stopPropagation();
+        waBox.style.display = "none";
+      });
+      document.addEventListener("click", (e) => {
+        if (waBox.style.display === "flex" && !waBox.contains(e.target) && !waBtn.contains(e.target)) {
+          waBox.style.display = "none";
+        }
+      });
+
+      // Mobile theme toggle mirrors desktop toggle
+      document.getElementById("themeToggleMobile")?.addEventListener("click", () => {
+        document.getElementById("themeToggle")?.click();
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/wp-posts.js"></script>
+    <script src="assets/js/cms-public.js"></script>
+    <script src="assets/js/index.js"></script>
+    <script src="assets/js/bottom-nav.js"></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Struktur Kepengurusan • HIMASTI</title>
+  <link rel="icon" href="assets/img/himastilogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/bottom-nav.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+</head>
+<body>
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <header class="panel-mobile-header no-print">
+    <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+      <img src="assets/img/himastilogo.png" class="brand-badge" alt="Logo HIMASTI" style="width:36px;height:36px;">
+      <div class="lh-1"><div class="fw-bold text-primary">HIMASTI</div><small class="text-muted" style="font-size:.7rem;">Struktur Pengurus</small></div>
+    </a>
+    <a href="cms.html" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="fas fa-sliders me-1"></i>CMS</a>
+  </header>
+
+<div class="d-flex">
+  <aside class="sidebar border-end p-3 no-print">
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <img src="assets/img/himastilogo.png" class="brand-badge" alt="Logo HIMASTI">
+      <div><div class="fw-bold text-primary">HIMASTI</div><small class="text-muted">Organization Panel</small></div>
+    </div>
+    <div class="nav flex-column nav-pills gap-1">
+      <a class="nav-link" href="index.html"><i class="fas fa-house"></i> Beranda Website</a>
+      <a class="nav-link" href="cms.html"><i class="fas fa-sliders"></i> Admin CMS</a>
+      <a class="nav-link" href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a class="nav-link active" href="officers.html"><i class="fas fa-sitemap"></i> Struktur Kepengurusan</a>
+      <a class="nav-link" href="members.html"><i class="fas fa-database"></i> Database Anggota</a>
+      <a class="nav-link" href="alumni.html"><i class="fas fa-user-graduate"></i> Database Alumni</a>
+      <a class="nav-link" href="agenda.html"><i class="fas fa-calendar-days"></i> Agenda</a>
+    </div>
+    <div class="mt-4 p-3 rounded-4 bg-light border">
+      <div class="small text-muted"><i class="fas fa-user-shield me-1"></i> Login sebagai</div>
+      <div class="fw-semibold" id="who">-</div>
+      <button class="btn btn-outline-danger btn-sm w-100 mt-2 rounded-3" id="btnLogout"><i class="fas fa-right-from-bracket me-1"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="flex-fill p-3 p-md-4">
+    <div class="hero-strip p-3 p-md-4 mb-3" data-aos="fade-up">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h4 class="mb-1 fw-bold"><i class="fas fa-sitemap text-primary me-2"></i>Struktur Kepengurusan</h4>
+          <div class="text-muted small">Tampilan resmi kepengurusan tersinkronisasi dengan Google Sheets &amp; Admin CMS.</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="cms.html" class="btn btn-sm btn-primary rounded-pill px-3"><i class="fas fa-pen-to-square me-1"></i>Kelola di CMS</a>
+          <span class="badge badge-soft rounded-pill px-3 py-2" id="count">0 Pengurus</span>
+        </div>
+      </div>
+
+      <div class="row g-2 mt-3">
+        <div class="col-md-4"><input id="q" class="form-control" placeholder="Cari nama / jabatan / divisi..." /></div>
+        <div class="col-6 col-md-4"><select id="filterDivisi" class="form-select"><option value="">Semua Divisi</option></select></div>
+        <div class="col-6 col-md-4"><select id="filterPeriode" class="form-select"><option value="">Semua Periode</option></select></div>
+      </div>
+    </div>
+
+    <div id="alert" class="alert alert-info">Memuat data...</div>
+    <div class="row g-3" id="grid"></div>
+  </main>
+</div>
+
+<nav class="bottom-nav no-print" aria-label="Navigasi Bawah">
+  <a class="bottom-nav-item" href="index.html"><span class="bn-icon-wrap"><i class="fas fa-house"></i></span><span>Home</span></a>
+  <a class="bottom-nav-item" href="members.html"><span class="bn-icon-wrap"><i class="fas fa-database"></i></span><span>Anggota</span></a>
+  <a class="bottom-nav-item bn-highlight active" href="officers.html"><span class="bn-icon-wrap"><i class="fas fa-sitemap"></i></span><span>Pengurus</span></a>
+  <a class="bottom-nav-item" href="alumni.html"><span class="bn-icon-wrap"><i class="fas fa-user-graduate"></i></span><span>Alumni</span></a>
+  <button type="button" class="bottom-nav-item" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMenuSheet"><span class="bn-icon-wrap"><i class="fas fa-grip"></i></span><span>Lainnya</span></button>
+</nav>
+<div class="mobile-sheet-backdrop no-print" id="mobileSheetBackdrop"></div>
+<div class="mobile-menu-sheet no-print" id="mobileMenuSheet" role="dialog" aria-label="Menu Panel">
+  <div class="sheet-handle"></div>
+  <div class="fw-bold mb-3 px-1"><i class="fas fa-compass text-primary me-1"></i> Menu Panel Organisasi</div>
+  <div class="sheet-grid">
+    <a class="sheet-item" href="cms.html"><i class="fas fa-sliders"></i><span>Admin CMS</span></a>
+    <a class="sheet-item" href="dashboard.html"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+    <a class="sheet-item" href="agenda.html"><i class="fas fa-calendar-days"></i><span>Agenda</span></a>
+    <a class="sheet-item" href="kta.html"><i class="fas fa-id-card"></i><span>Cetak KTA</span></a>
+    <a class="sheet-item" href="struktur.html"><i class="fas fa-network-wired"></i><span>Struktur Publik</span></a>
+    <a class="sheet-item" href="index.html"><i class="fas fa-globe"></i><span>Website</span></a>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init({ once:true, duration:700, offset:60 });</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/officers.js"></script>
+<script src="assets/js/bottom-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Database Alumni • HIMASTI</title>
+  <link rel="icon" href="assets/img/himastilogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+  <link rel="stylesheet" href="assets/css/bottom-nav.css" />
+</head>
+<body data-theme="light">
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navbar identik dengan index.html -->
+  <nav class="navbar navbar-expand-lg nav-glass sticky-top shadow-sm">
+    <div class="container py-1">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html#home">
+        <img src="assets/img/himastilogo.png" class="brand-badge" alt="Logo HIMASTI" />
+        <div class="d-flex flex-column lh-1">
+          <span class="text-gradient fs-5 fw-bold">HIMASTI</span>
+          <small class="text-muted" style="font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em;">
+            SISTEM &amp; TEKNOLOGI INFORMASI
+          </small>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <a href="login.html" class="btn-nav-db py-2 px-3" style="font-size: 0.78rem;">
+          <i class="fas fa-right-to-bracket"></i><span>Login</span>
+        </a>
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme" type="button">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-1 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#home"><i class="fas fa-house fa-sm"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about"><i class="fas fa-circle-info fa-sm"></i> Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#divisi"><i class="fas fa-layer-group fa-sm"></i> Divisi</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#kegiatan"><i class="fas fa-calendar-days fa-sm"></i> Kegiatan</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="strukturDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-sitemap fa-sm"></i> Organisasi
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="strukturDropdown">
+              <li><a class="dropdown-item" href="struktur.html"><i class="fas fa-sitemap text-primary"></i> Struktur Organisasi</a></li>
+              <li><a class="dropdown-item" href="members.html"><i class="fas fa-database text-primary"></i> Database Anggota</a></li>
+              <li><a class="dropdown-item active" href="alumni.html"><i class="fas fa-user-graduate text-primary"></i> Data Alumni</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html#kontak"><i class="fas fa-envelope fa-sm"></i> Kontak</a></li>
+        </ul>
+        <div class="ms-lg-3 d-none d-lg-flex align-items-center gap-2">
+          <a href="login.html" class="btn-nav-db"><i class="fas fa-right-to-bracket"></i><span>Login</span></a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" type="button"><i class="fas fa-moon"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+    <div class="hero-strip p-4 mb-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <h2 class="fw-bold mb-1"><i class="fas fa-user-graduate text-primary me-2"></i>Database Alumni HIMASTI</h2>
+          <p class="text-muted small mb-0">Daftar resmi alumni Sistem &amp; Teknologi Informasi.</p>
+        </div>
+        <span class="badge bg-primary rounded-pill px-3 py-2" id="count">0 Alumni</span>
+      </div>
+      <div class="row g-2 mt-3">
+        <div class="col-12 col-md-6">
+          <input id="q" class="form-control" placeholder="Cari nama / angkatan / no hp / alamat..." />
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="filterAngkatan" class="form-select"><option value="">Semua Angkatan</option></select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select id="filterStatus" class="form-select">
+            <option value="">Semua Status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="alert" class="alert alert-info">Memuat data alumni...</div>
+
+    <div class="card card-soft p-3 p-md-4">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="width:52px;">No</th>
+              <th style="width:76px;">Foto</th>
+              <th>Nama</th>
+              <th>Angkatan</th>
+              <th>No HP</th>
+              <th>Alamat</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAlumni"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Bawah">
+    <a class="bottom-nav-item" href="index.html#home"><span class="bn-icon-wrap"><i class="fas fa-house"></i></span><span>Home</span></a>
+    <a class="bottom-nav-item" href="struktur.html"><span class="bn-icon-wrap"><i class="fas fa-sitemap"></i></span><span>Struktur</span></a>
+    <a class="bottom-nav-item bn-highlight" href="members.html"><span class="bn-icon-wrap"><i class="fas fa-database"></i></span><span>Anggota</span></a>
+    <a class="bottom-nav-item active" href="alumni.html"><span class="bn-icon-wrap"><i class="fas fa-user-graduate"></i></span><span>Alumni</span></a>
+    <button type="button" class="bottom-nav-item" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMenuSheet"><span class="bn-icon-wrap"><i class="fas fa-grip"></i></span><span>Lainnya</span></button>
+  </nav>
+  <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop"></div>
+  <div class="mobile-menu-sheet" id="mobileMenuSheet" role="dialog" aria-label="Menu Cepat">
+    <div class="sheet-handle"></div>
+    <div class="sheet-grid">
+      <a class="sheet-item" href="index.html#about"><i class="fas fa-circle-info"></i><span>Tentang</span></a>
+      <a class="sheet-item" href="index.html#divisi"><i class="fas fa-layer-group"></i><span>Divisi</span></a>
+      <a class="sheet-item" href="index.html#kegiatan"><i class="fas fa-calendar-days"></i><span>Kegiatan</span></a>
+      <a class="sheet-item" href="struktur.html"><i class="fas fa-sitemap"></i><span>Struktur</span></a>
+      <a class="sheet-item" href="members.html"><i class="fas fa-database"></i><span>Anggota</span></a>
+      <a class="sheet-item" href="login.html"><i class="fas fa-right-to-bracket"></i><span>Panel Admin</span></a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/index.js"></script>
+  <script src="assets/js/bottom-nav.js"></script>
+  <script>
+    const A = { list: [] };
+    function renderAlumni(list) {
+      document.getElementById("count").textContent = `${list.length} Alumni`;
+      document.getElementById("tbodyAlumni").innerHTML = list.map((a, i) => `
+        <tr>
+          <td class="fw-semibold text-muted">${i + 1}</td>
+          <td><img src="${esc(a.fotoUrl || "assets/img/himastilogo.png")}" alt="${esc(a.nama || "")}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid rgba(15,23,42,.1);" onerror="this.src='assets/img/himastilogo.png'"></td>
+          <td class="fw-semibold">${esc(a.nama || "-")}</td>
+          <td>${esc(a.angkatan || "-")}</td>
+          <td>${esc(a.kontak || "-")}</td>
+          <td>${esc(a.alamat || "-")}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data alumni.</td></tr>`;
+    }
+    function applyAlumni() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const ang = document.getElementById("filterAngkatan").value;
+      const st = document.getElementById("filterStatus").value;
+      const filtered = A.list.filter((x) => {
+        const okQ = !q || JSON.stringify(x).toLowerCase().includes(q);
+        const okA = !ang || String(x.angkatan || "") === ang;
+        const okS = !st || String(x.status || "").toLowerCase() === st;
+        return okQ && okA && okS;
+      });
+      renderAlumni(filtered);
+    }
+    async function loadPublicAlumni() {
+      toast("alert", "info", "Memuat data alumni...");
+      const res = await api("alumni", {}, "GET");
+      if (!res.ok) return toast("alert", "danger", res.message || "Gagal memuat data.");
+      A.list = (res.data || []).slice().reverse();
+      const angs = [...new Set(A.list.map((x) => String(x.angkatan || "").trim()).filter(Boolean))].sort();
+      document.getElementById("filterAngkatan").innerHTML = `<option value="">Semua Angkatan</option>` + angs.map((a) => `<option>${esc(a)}</option>`).join("");
+      document.getElementById("alert").classList.add("d-none");
+      applyAlumni();
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      ["q", "filterAngkatan", "filterStatus"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", applyAlumni);
+        document.getElementById(id).addEventListener("change", applyAlumni);
+      });
+      loadPublicAlumni();
+    });
+  </script>
+</body>
+</html>
